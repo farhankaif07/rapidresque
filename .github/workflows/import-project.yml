@@ -1,0 +1,27 @@
+name: Import project
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download project archive
+        run: curl -fsSL -o /tmp/project.zip "https://rapidresq-import-yak6cv-preview.freebuff.site/rrq-import.zip"
+      - name: Unpack into repository
+        run: |
+          unzip -q /tmp/project.zip -d /tmp/project
+          find . -mindepth 1 -maxdepth 1 -not -name .git -not -name .github -exec rm -rf {} +
+          cp -a /tmp/project/RapidResQ/DisasterResponseManagementSystem/. .
+          rm -rf .github
+      - name: Commit and push
+        run: |
+          git config user.name "RapidResQ Import"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Import RapidResQ project"
+          git push
