@@ -13,7 +13,7 @@ import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.MapPropertySource;
 
 /**
- * Accepts a managed-database connection string such as Render's
+ * Accepts a managed-database connection string such as Render's or Neon's
  * {@code postgresql://user:pass@host:5432/dbname} and turns it into the
  * JDBC settings Spring Boot needs. A plain {@code jdbc:} URL is left alone.
  */
@@ -24,6 +24,9 @@ public class DatabaseUrlEnvironmentPostProcessor implements EnvironmentPostProce
         String raw = environment.getProperty("RRQ_DB_URL");
         if (raw == null || raw.isBlank()) {
             raw = environment.getProperty("DATABASE_URL");
+        }
+        if (raw == null || raw.isBlank()) {
+            raw = environment.getProperty("POSTGRES_URL");
         }
         if (raw == null || raw.isBlank() || raw.startsWith("jdbc:")) {
             return;
