@@ -1,21 +1,18 @@
-name: Add project zip
+name: Remove import helper
 on:
   push:
     branches: [main]
 permissions:
   contents: write
 jobs:
-  add-zip:
+  cleanup:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download the project zip
-        run: curl -fsSL -o RapidResQ-Complete-Project.zip "https://rapidresq-import-yak6cv-preview.freebuff.site/rrq-import.zip"
-      - name: Commit the zip
+      - name: Remove the helper workflow
         run: |
-          rm -rf .github
+          git rm -r .github
           git config user.name "RapidResQ Import"
           git config user.email "actions@users.noreply.github.com"
-          git add RapidResQ-Complete-Project.zip
-          git commit -m "Add the project zip file"
+          git commit -m "Remove the import helper workflow"
           git push
