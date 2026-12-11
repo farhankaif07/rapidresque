@@ -1,0 +1,26 @@
+databases:
+  - name: rapidresq-db
+    databaseName: rapidresq
+    user: rapidresq
+    plan: free
+    region: singapore
+
+services:
+  - type: web
+    name: rapidresq
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/public/stats
+    envVars:
+      - key: RRQ_DB_URL
+        fromDatabase:
+          name: rapidresq-db
+          property: connectionString
+      - key: RRQ_ENCRYPTION_KEY
+        generateValue: true
+      - key: RRQ_DEMO_TOKENS
+        value: "true"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-XX:MaxRAMPercentage=75"
